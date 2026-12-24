@@ -4,7 +4,6 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import landingRoutes from './server/routes/public/landing.routes.js';
 import adminRoutes from './server/routes/public/admin.routes.js';
-import adminApiRoutes from './server/routes/api/admin.api.routes.js';
 import path from 'path';
 
 dotenv.config();
@@ -23,7 +22,6 @@ app.use(bodyParser.json());
 
 app.use("/", landingRoutes);
 app.use("/admin", adminRoutes);
-app.use("/api/admin", adminApiRoutes);
 
 
 app.listen(PORT, () => {
