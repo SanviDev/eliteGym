@@ -25,6 +25,35 @@ if (loader) {
             });
         }
 
+        const images = [...document.images];
+        await Promise.all(images.map(async (image) => {
+            image.loading = 'eager';
+
+            if (image.complete) {
+                if (typeof image.decode === 'function') {
+                    try {
+                        await image.decode();
+                    } catch {
+                        // An invalid or failed image must not keep the loader visible forever.
+                    }
+                }
+                return;
+            }
+
+            await new Promise((resolve) => {
+                image.addEventListener('load', resolve, { once: true });
+                image.addEventListener('error', resolve, { once: true });
+            });
+
+            if (typeof image.decode === 'function') {
+                try {
+                    await image.decode();
+                } catch {
+                    // An invalid or failed image must not keep the loader visible forever.
+                }
+            }
+        }));
+
         if (document.fonts?.ready) {
             await document.fonts.ready;
         }
@@ -37,6 +66,4 @@ if (loader) {
     };
 
     waitForPage();
-
-    window.setTimeout(hideLoader, 8000);
 }
