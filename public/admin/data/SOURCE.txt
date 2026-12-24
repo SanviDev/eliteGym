@@ -1,0 +1,4 @@
+Exercise catalog: https://github.com/yuhonas/free-exercise-db
+Catalog data: The Unlicense
+Images: upstream exercise images; usage may require review of image rights. See:
+https://github.com/yuhonas/free-exercise-db/issues/13
